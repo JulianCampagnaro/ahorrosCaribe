@@ -1,13 +1,2 @@
-# Juli & Cami — Ahorros
-
-Panel de ahorro compartido con objetivo de USD 3.800. HTML, CSS y JavaScript en un único archivo, sin dependencias ni instalación.
-
-## Publicar en GitHub Pages
-1. Crear un repositorio en GitHub.
-2. Subir `index.html` y `README.md` a la raíz de la rama `main`.
-3. Ir a Settings > Pages > Build and deployment.
-4. Seleccionar Deploy from a branch, rama `main`, carpeta `/ (root)` y Save.
-5. Abrir la URL que GitHub Pages muestra al finalizar el despliegue.
-
-## Datos
-Los aportes se guardan localmente en el navegador. Publicar la página no sincroniza los ahorros entre dispositivos. No subir datos personales al repositorio.
+# Ahorros Caribe 2.0
+Subir el contenido de este directorio a la raíz del repositorio existente. Cloudflare Workers Builds: comando de build vacío, deploy `npx wrangler deploy`, raíz `/`. Configurar secreto APP_PASSWORD (contraseña larga ASCII) en Settings > Variables and Secrets después del primer despliegue. Usuario de acceso: caribe. Sin secreto el Worker bloquea el acceso. La tabla ahorros existente se conserva. Los datos locales anteriores no se migran automáticamente. Actualización cada 10 segundos. No publicar contraseñas en GitHub.

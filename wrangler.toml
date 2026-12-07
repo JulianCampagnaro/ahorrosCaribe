@@ -1,0 +1,11 @@
+name = "ahorroscaribe"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+[[d1_databases]]
+binding = "DB"
+database_name = "ahorros-caribe"
+database_id = "383a32e1-7a23-453a-8864-4037544ca8bc"
