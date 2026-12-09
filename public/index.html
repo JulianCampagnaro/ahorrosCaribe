@@ -27,7 +27,37 @@ body{background:#f7f1e5;color:#174b49}main{padding-top:28px}main>small{color:#24
   55% { transform: translateY(-85%) rotate(-12deg); }
   100% { transform: translateY(-50%); }
 }
-</style></head><body><div id="loader" class="loader" role="status" hidden><span class="palm" aria-hidden="true">🌴</span><strong>Juli &amp; Cami</strong><small>Cargando nuestros ahorros…</small></div><div id="toast" class="toast" role="status" hidden></div><main><small>OBJETIVO COMPARTIDO · USD</small><div class="row"><h1>Juli & Cami</h1><form method="post" action="/logout" style="display:block"><button class="secondary" type="submit">Cerrar sesión</button></form></div><p>Un aporte a la vez, más cerca del paraíso.</p><section class="card hero"><small>AHORRO TOTAL</small><div class="amount" id="total">USD 0,00</div><div class="track"><div class="bar" id="bar"><span class="progress-plane" aria-hidden="true">✈️</span></div></div><div class="row"><small id="percent">0% alcanzado</small><small>Meta: USD 3.800</small></div></section><div class="grid"><section class="card"><small>JULIÁN · AHORRO PROPIO</small><div class="amount" id="juli">USD 0,00</div><small id="jp">0% del ahorro total</small><div class="goal-share" id="jg">0% del objetivo</div></section><section class="card"><small>CAMILA · AHORRO PROPIO</small><div class="amount" id="cami">USD 0,00</div><small id="cp">0% del ahorro total</small><div class="goal-share" id="cg">0% del objetivo</div></section><section class="card"><small>FALTA AHORRAR</small><div class="amount" id="missing">USD 3.800,00</div></section><section class="card"><small>AHORRO LIMPIO</small><div class="amount green" id="clean">USD 0,00</div><small>Excedente después de la meta</small></section></div><section class="card"><h2 id="formtitle">Registrar aporte</h2><form id="form"><div><label for="person">Persona</label><select id="person"><option>Juli</option><option>Cami</option></select></div><div><label for="money">Monto en USD</label><input id="money" type="number" min="0.01" step="0.01" placeholder="0,00" required></div><div><label for="date">Fecha</label><input id="date" type="date" required></div><div><label for="note">Nota (opcional)</label><input id="note" placeholder="Ej. ahorro semanal"></div><button id="submit">Sumar ahorro</button><button type="button" class="secondary" id="cancel" hidden>Cancelar edición</button></form></section><section class="card"><div class="row"><h2>Historial de aportes</h2><button class="secondary" id="export">Exportar CSV</button></div><div id="history">Todavía no hay aportes.</div></section><small id="status">Conectando con la base de datos compartida…</small><noscript><p>Para registrar aportes, abrí este archivo en un navegador que permita JavaScript. La vista previa de archivos puede no ejecutar los cálculos.</p></noscript></main><script>const $=id=>document.getElementById(id),key='juli-cami-ahorros-v1',goal=380000;let entries=[],edit=null;
+.action-dialog {
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  color: inherit;
+}
+.action-dialog::backdrop { background: #174b4970; }
+.action-dialog h2 { margin-top: 0; }
+.action-dialog[open] { animation: appear .2s ease-out; }
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.action-dialog [role="alert"]:not(:empty) { color: #9a352d; margin-bottom: 12px; }
+button.danger { background: #9a352d; }
+</style></head><body><div id="loader" class="loader" role="status" hidden><span class="palm" aria-hidden="true">🌴</span><strong>Juli &amp; Cami</strong><small>Cargando nuestros ahorros…</small></div><div id="toast" class="toast" role="status" hidden></div><main><small>OBJETIVO COMPARTIDO · USD</small><div class="row"><h1>Juli & Cami</h1><form method="post" action="/logout" style="display:block"><button class="secondary" type="submit">Cerrar sesión</button></form></div><p>Un aporte a la vez, más cerca del paraíso.</p><section class="card hero"><small>AHORRO TOTAL</small><div class="amount" id="total">USD 0,00</div><div class="track"><div class="bar" id="bar"><span class="progress-plane" aria-hidden="true">✈️</span></div></div><div class="row"><small id="percent">0% alcanzado</small><small>Meta: USD 3.800</small></div></section><div class="grid"><section class="card"><small>JULIÁN · AHORRO PROPIO</small><div class="amount" id="juli">USD 0,00</div><small id="jp">0% del ahorro total</small><div class="goal-share" id="jg">0% del objetivo</div></section><section class="card"><small>CAMILA · AHORRO PROPIO</small><div class="amount" id="cami">USD 0,00</div><small id="cp">0% del ahorro total</small><div class="goal-share" id="cg">0% del objetivo</div></section><section class="card"><small>FALTA AHORRAR</small><div class="amount" id="missing">USD 3.800,00</div></section><section class="card"><small>AHORRO LIMPIO</small><div class="amount green" id="clean">USD 0,00</div><small>Excedente después de la meta</small></section></div><section class="card" id="add-card"><h2>Registrar aporte</h2><form id="form"><div><label for="person">Persona</label><select id="person"><option>Juli</option><option>Cami</option></select></div><div><label for="money">Monto en USD</label><input id="money" type="number" min="0.01" step="0.01" placeholder="0,00" required></div><div><label for="date">Fecha</label><input id="date" type="date" required></div><div><label for="note">Nota (opcional)</label><input id="note" placeholder="Ej. ahorro semanal"></div><button id="submit">Sumar ahorro</button><button type="button" class="secondary" id="cancel" hidden>Cancelar edición</button></form></section><section class="card"><div class="row"><h2 id="history-title" tabindex="-1">Historial de aportes</h2><button class="secondary" id="export">Exportar CSV</button></div><div id="history">Todavía no hay aportes.</div></section><small id="status">Conectando con la base de datos compartida…</small><noscript><p>Para registrar aportes, abrí este archivo en un navegador que permita JavaScript. La vista previa de archivos puede no ejecutar los cálculos.</p></noscript></main>
+<dialog class="card action-dialog" id="edit-dialog" aria-labelledby="edit-title">
+  <h2 id="edit-title">Editar aporte</h2>
+  <div role="alert"></div>
+</dialog>
+<dialog class="card action-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-summary">
+  <h2 id="delete-title">Eliminar aporte</h2>
+  <p id="delete-summary"></p>
+  <div role="alert"></div>
+  <div class="dialog-actions">
+    <button type="button" class="secondary" id="keep-entry" autofocus>Cancelar</button>
+    <button type="button" class="danger" id="delete-entry">Eliminar</button>
+  </div>
+</dialog><script>const $=id=>document.getElementById(id),key='juli-cami-ahorros-v1',goal=380000;let entries=[],edit=null;
 let hasSavingsSnapshot = false;const fmt=n=>'USD '+(n/100).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}let busy=false,initial=true,refreshing=false,toastTimer;const loader=$('loader');loader.hidden=false;document.querySelector('main').inert=true;function notify(message,duration=3000){const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,duration)}function loading(btn,label){const old=btn.textContent;btn.disabled=true;btn.classList.add('loading');btn.textContent=label;return()=>{btn.disabled=false;btn.classList.remove('loading');btn.textContent=old}}async function api(method='GET',data){const r=await fetch('/api/ahorros',{method,signal:AbortSignal.timeout(15000),cache:'no-store',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});if(r.status===401){location.replace('/login');throw Error('Sesión vencida')}if(!r.ok)throw Error('Error '+r.status);return r.json()}async function refresh(){if(busy||refreshing)return;refreshing=true;$('status').classList.add('syncing');$('status').textContent='Sincronizando…';try{
 const savings = await api();
 const previousIds = new Set(entries.map(entry => entry.id));
@@ -37,7 +67,11 @@ const additions = hasSavingsSnapshot
 entries = savings;
 hasSavingsSnapshot = true;
 render();
-if (additions.length) celebrateSavings(additions);$('status').textContent='Sincronizado con Cloudflare D1'}catch(e){$('status').textContent='Sin conexión: '+e.message;if(initial){$('history').textContent='No se pudieron cargar los aportes. Reintentando…';for(const id of ['total','juli','cami','missing','clean','percent','jp','cp','jg','cg'])$(id).textContent='—'}}finally{refreshing=false;$('status').classList.remove('syncing');if(initial){initial=false;loader.hidden=true;document.querySelector('main').inert=false;document.querySelector('main').classList.add('ready')}}}async function change(method,item,button=$('submit')){if(busy)return false;busy=true;while(refreshing)await new Promise(r=>setTimeout(r,30));const restore=loading(button,method==='DELETE'?'Eliminando…':'Guardando…');const controls=[...$('form').querySelectorAll('input,select,button'),...document.querySelectorAll('.actions button')].filter(b=>b!==button&&!b.disabled);controls.forEach(b=>b.disabled=true);try{await api(method,item);notify(method==='DELETE'?'Aporte eliminado':method==='PUT'?'Cambios guardados':'Ahorro registrado');return true}catch(e){alert('No se pudo confirmar el cambio. Revisá el historial antes de reintentar.');return false}finally{busy=false;await refresh();restore();controls.forEach(b=>b.disabled=false)}}function celebrateSavings(additions) {
+if (additions.length) celebrateSavings(additions);$('status').textContent='Sincronizado con Cloudflare D1'}catch(e){$('status').textContent='Sin conexión: '+e.message;if(initial){$('history').textContent='No se pudieron cargar los aportes. Reintentando…';for(const id of ['total','juli','cami','missing','clean','percent','jp','cp','jg','cg'])$(id).textContent='—'}}finally{refreshing=false;$('status').classList.remove('syncing');if(initial){initial=false;loader.hidden=true;document.querySelector('main').inert=false;document.querySelector('main').classList.add('ready')}}}async function change(method,item,button=$('submit')){if(busy)return false;busy=true;while(refreshing)await new Promise(r=>setTimeout(r,30));const feedback = button.closest('dialog')?.querySelector('[role="alert"]');
+if (feedback) feedback.textContent = '';
+const restore=loading(button,method==='DELETE'?'Eliminando…':'Guardando…');const controls=[...$('form').querySelectorAll('input,select,button'),...document.querySelectorAll('.actions button, .dialog-actions button')].filter(b=>b!==button&&!b.disabled);controls.forEach(b=>b.disabled=true);try{await api(method,item);notify(method==='DELETE'?'Aporte eliminado':method==='PUT'?'Cambios guardados':'Ahorro registrado');return true}catch(e){const message = 'No se pudo confirmar el cambio. Revisá el historial antes de reintentar.';
+if (feedback) feedback.textContent = message;
+else notify(message, 7000);;return false}finally{busy=false;await refresh();restore();controls.forEach(b=>b.disabled=false)}}function celebrateSavings(additions) {
   const total = entries.reduce((sum, entry) => sum + entry.amount, 0);
   const remaining = goal - total;
   const message = additions.length === 1
@@ -48,4 +82,56 @@ if (additions.length) celebrateSavings(additions);$('status').textContent='Sincr
     : '¡Objetivo alcanzado!';
   notify(`🎉 ${message} ${progress}`, 7000);
 }
-function render(){let j=entries.filter(e=>e.person==='Juli').reduce((s,e)=>s+e.amount,0),c=entries.filter(e=>e.person==='Cami').reduce((s,e)=>s+e.amount,0),t=j+c;for(const [id,n] of Object.entries({juli:j,cami:c,total:t,missing:Math.max(0,goal-t),clean:Math.max(0,t-goal)}))$(id).textContent=fmt(n);$('bar').style.width=Math.min(100,t/goal*100)+'%';$('percent').textContent=(t/goal*100).toFixed(1).replace('.',',')+'% alcanzado';const pct=n=>n.toFixed(1).replace('.',',')+'%';$('jp').textContent=pct(t?j/t*100:0)+' del ahorro total';$('cp').textContent=pct(t?c/t*100:0)+' del ahorro total';$('jg').textContent=pct(j/goal*100)+' del objetivo';$('cg').textContent=pct(c/goal*100)+' del objetivo';const h=$('history');h.replaceChildren();if(!entries.length){h.textContent='Todavía no hay aportes.';return}entries.slice().reverse().forEach(e=>{let row=document.createElement('div');row.className='row entry';let info=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=e.person+' · '+fmt(e.amount);s.textContent=e.date+(e.note?' · '+e.note:'');info.append(b,document.createElement('br'),s);let a=document.createElement('div');a.className='actions';for(const [label,fn] of [['Editar',()=>{edit=e.id;$('person').value=e.person;$('money').value=e.amount/100;$('date').value=e.date;$('note').value=e.note;$('formtitle').textContent='Editar aporte';$('submit').textContent='Guardar cambios';$('cancel').hidden=false;$('form').scrollIntoView({behavior:'smooth'})}],['Borrar',async(btn)=>{if(confirm('¿Eliminar este aporte?')&&await change('DELETE',{id:e.id},btn)){if(edit===e.id)reset()}}]]){let btn=document.createElement('button');btn.className='secondary';btn.textContent=label;btn.onclick=()=>fn(btn);a.append(btn)}row.append(info,a);h.append(row)})}function reset(){edit=null;$('form').reset();$('date').value=today();$('formtitle').textContent='Registrar aporte';$('submit').textContent='Sumar ahorro';$('cancel').hidden=true}$('form').onsubmit=async e=>{e.preventDefault();let amount=Math.round(Number($('money').value)*100);if(!Number.isSafeInteger(amount)||amount<=0)return;let item={id:edit,person:$('person').value,amount,date:$('date').value,note:$('note').value};if(await change(edit?'PUT':'POST',item))reset()};$('cancel').onclick=reset;$('export').onclick=()=>{const q=s=>'"'+String(s).replaceAll('"','""')+'"';let csv='Persona;USD;Fecha;Nota\n'+entries.map(e=>[e.person,(e.amount/100).toFixed(2).replace('.',','),e.date,e.note].map(q).join(';')).join('\n');let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ahorros-juli-cami.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};const logout=document.querySelector('form[action="/logout"]');logout.addEventListener('submit',e=>{if(busy){e.preventDefault();return}loading(logout.querySelector('button'),'Saliendo…')});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});reset();refresh();setInterval(()=>{if(!document.hidden)refresh()},10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});</script></body></html>
+function render(){let j=entries.filter(e=>e.person==='Juli').reduce((s,e)=>s+e.amount,0),c=entries.filter(e=>e.person==='Cami').reduce((s,e)=>s+e.amount,0),t=j+c;for(const [id,n] of Object.entries({juli:j,cami:c,total:t,missing:Math.max(0,goal-t),clean:Math.max(0,t-goal)}))$(id).textContent=fmt(n);$('bar').style.width=Math.min(100,t/goal*100)+'%';$('percent').textContent=(t/goal*100).toFixed(1).replace('.',',')+'% alcanzado';const pct=n=>n.toFixed(1).replace('.',',')+'%';$('jp').textContent=pct(t?j/t*100:0)+' del ahorro total';$('cp').textContent=pct(t?c/t*100:0)+' del ahorro total';$('jg').textContent=pct(j/goal*100)+' del objetivo';$('cg').textContent=pct(c/goal*100)+' del objetivo';const h=$('history');h.replaceChildren();if(!entries.length){h.textContent='Todavía no hay aportes.';return}entries.slice().reverse().forEach(e=>{let row=document.createElement('div');row.className='row entry';let info=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=e.person+' · '+fmt(e.amount);s.textContent=e.date+(e.note?' · '+e.note:'');info.append(b,document.createElement('br'),s);let a=document.createElement('div');a.className='actions';for(const [label,fn] of [['Editar',()=>openEdit(e)],['Eliminar',()=>openDelete(e)]]){let btn=document.createElement('button');btn.className='secondary';btn.textContent=label;btn.onclick=()=>fn(btn);a.append(btn)}row.append(info,a);h.append(row)})}const editDialog = $('edit-dialog');
+const deleteDialog = $('delete-dialog');
+let entryToDelete;
+
+function openEdit(entry) {
+  if (busy) return;
+  edit = entry.id;
+  $('person').value = entry.person;
+  $('money').value = entry.amount / 100;
+  $('date').value = entry.date;
+  $('note').value = entry.note;
+  $('submit').textContent = 'Guardar cambios';
+  $('cancel').hidden = false;
+  editDialog.querySelector('[role="alert"]').textContent = '';
+  editDialog.append($('form'));
+  editDialog.showModal();
+}
+
+function openDelete(entry) {
+  if (busy) return;
+  entryToDelete = entry.id;
+  $('delete-summary').textContent = `Se eliminará el aporte de ${entry.person} por ${fmt(entry.amount)}.`;
+  deleteDialog.querySelector('[role="alert"]').textContent = '';
+  deleteDialog.showModal();
+}
+
+function reset() {
+  edit = null;
+  $('add-card').append($('form'));
+  $('form').reset();
+  $('date').value = today();
+  $('submit').textContent = 'Sumar ahorro';
+  $('cancel').hidden = true;
+}
+
+for (const dialog of [editDialog, deleteDialog]) {
+  dialog.addEventListener('cancel', event => {
+    if (busy) event.preventDefault();
+  });
+  dialog.addEventListener('close', () => {
+    if (document.activeElement === document.body) $('history-title').focus();
+  });
+}
+editDialog.addEventListener('close', reset);
+$('keep-entry').onclick = () => deleteDialog.close();
+$('delete-entry').onclick = async event => {
+  if (await change('DELETE', {id: entryToDelete}, event.currentTarget)) deleteDialog.close();
+};
+
+$('form').onsubmit=async e=>{e.preventDefault();let amount=Math.round(Number($('money').value)*100);if(!Number.isSafeInteger(amount)||amount<=0)return;let item={id:edit,person:$('person').value,amount,date:$('date').value,note:$('note').value};if (await change(edit ? 'PUT' : 'POST', item)) {
+  if (editDialog.open) editDialog.close();
+  else reset();
+}};$('cancel').onclick=()=>editDialog.close();$('export').onclick=()=>{const q=s=>'"'+String(s).replaceAll('"','""')+'"';let csv='Persona;USD;Fecha;Nota\n'+entries.map(e=>[e.person,(e.amount/100).toFixed(2).replace('.',','),e.date,e.note].map(q).join(';')).join('\n');let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ahorros-juli-cami.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};const logout=document.querySelector('form[action="/logout"]');logout.addEventListener('submit',e=>{if(busy){e.preventDefault();return}loading(logout.querySelector('button'),'Saliendo…')});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});reset();refresh();setInterval(()=>{if(!document.hidden)refresh()},10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});</script></body></html>
